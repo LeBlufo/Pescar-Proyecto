@@ -1,0 +1,57 @@
+Dado Volteado – Ludoteca: definición estratégica
+A. Ficha del emprendimiento
+Nombre / marca: Dado Volteado – Ludoteca
+Sector / rubro: Entretenimiento y ocio social (ludoteca de juegos de mesa con reserva online)
+Propuesta de valor:
+* Para el cliente: certeza de lugar para su grupo, sin llegar y descubrir que está lleno.
+* Para el local: control de aforo, menos mesas vacías, ingresos previsibles y gestión simple de la clientela.
+"Reservá tu mesa, elegí cuánto tiempo querés jugar y llegá directo a la partida. Sin esperas, sin incertidumbre, con tu grupo asegurado."
+
+Modelo de negocio (dos capas):
+1. Ludoteca (negocio base): ingresos por alquiler de mesa por tiempo. La unidad que se vende es la mesa-hora, no la persona.
+2. Plataforma de turnos (diferencial): hoy es una herramienta propia, pero está diseñada con reglas configurables por local, de modo que a futuro pueda licenciarse a otros negocios de recreación grupal.
+Supuesto operativo: el local no ofrece comida ni bebida. El ingreso depende exclusivamente de la ocupación de mesas, por eso la gestión de la disponibilidad es central.
+
+B. Cliente ideal (user persona)
+Perfil: "El organizador" (18 a 40 años; quien decide y quien paga suelen ser la misma persona)
+* Hábitos: arma salidas con amigos, usa Instagram y WhatsApp a diario, busca planes distintos a bar o cine, tiene presupuesto moderado. 
+* Problemática: coordinar al grupo sin saber si habrá lugar. Es quien reserva y carga con la responsabilidad si sale mal. Quiere un espacio cómodo, con buen catálogo y mesa asegurada.
+* Qué busca: reservar rápido desde el celular, recibir confirmación inmediata, coordinar al grupo, elegir cuánto tiempo jugar y poder repetir.
+
+
+
+Necesidad principal:
+Asegurar un lugar para un grupo determinado en un horario concreto, con confirmación inmediata y sin riesgo de quedarse afuera.
+Implicancia de diseño: el organizador es caótico por naturaleza (el grupo cambia hasta último momento), las reglas de ajuste de mesas son flexibles. La comunicación se dirige a él.
+
+C. Catálogo de servicios y reglas de reserva
+C1 Servicios (precio por mesa)
+Cada mesa es para 2 personas. El sistema calcula las mesas necesarias (personas ÷ 2, redondeado hacia arriba): un grupo de 5 reserva 3 mesas.
+ServicioDuraciónPrecio por mesaEquivalente por persona/horaPartida Rápida60 min$16.000$8.000Media Tarde120 min$28.000$7.000Tarde de Juegos180 min$39.000$6.500Extensiónbloques de 30 min$9.000$9.000Lógica de precios:
+* Descuento por volumen: reservar más tiempo conviene (la Tarde de Juegos sale ~19% menos por hora que la Partida Rápida).
+* La extensión es más cara por hora (~12% más) para incentivar la reserva anticipada. Funciona como salvavidas, no como producto principal.
+* Regla de extensión: solo se habilita si la mesa no tiene otra reserva a continuación. El sistema lo valida automáticamente. Se recomienda un colchón de 10 a 15 min entre turnos.
+* Opcional, precio valle: 15% de descuento de lunes a jueves antes de las 19 h, para atacar la baja ocupación entre semana.
+Los valores son de ejemplo y se ajustan con datos reales de costos
+
+
+
+C.2 Cobro: por mesa, no por persona
+* El precio es fijo por mesa reservada, vengan todos o no. Esto hace los ingresos proyectables.
+* Si llega más gente: pueden sumar mesas según disponibilidad, pagando la diferencia en el local.
+* Si llega menos gente: pueden reducir mesas dentro del plazo indicado más abajo.
+C.3 Seña, cancelación y ajustes
+SituaciónReglaSeña30% del valor de las mesas reservadas, pagada al reservarCancelación total hasta 24 h antesSe devuelve la seña en dineroCancelación con menos de 24 hSe pierde la señaNo presentarseSe pierde la señaReducir mesas hasta 8 h antesSin cargo; se devuelve en dinero la parte proporcional de la señaReducir mesas con menos de 8 hLas mesas reservadas se cobranTolerancia de llegada15 min; luego la reserva se libera, con aviso previo por WhatsAppC.4 Parámetros configurables por local
+ParámetroValor inicial (editable)Cantidad de mesas20Capacidad por mesa2 personasMáximo de mesas por reserva6 (12 personas); más se consulta como eventoServicios (nombre, duración, precio por mesa)según C.1Extensioneshabilitadas, bloque de 30 min, $9.000Precio valleopcional (franja y % de descuento)% de seña30%Cancelación total sin cargohasta 24 h antesReducción de mesas sin cargohasta 8 h antesTolerancia de llegada15 minColchón entre turnos10 a 15 minMínimo de mesas a conservar al reduciropcionalC.5 Horarios sugeridos (también parametrizables)
+DíaHorarioLunes a jueves17:00 a 22:00Viernes17:00 a 01:00Sábado14:00 a 01:00Domingo14:00 a 22:00
+Diferenciadores para comunicar
+* Reserva desde el celular.
+* Confirmación inmediata por WhatsApp.
+* Grupo asegurado: las mesas quedan reservadas según la cantidad de personas.
+* Mesas combinables para grupos de cualquier tamaño.
+* Flexibilidad pensada para grupos desorganizados: podés ajustar la cantidad de mesas hasta 8 h antes.
+Riesgos a anticipar
+* Ausentismo (no-shows): se mitiga con seña y recordatorios automáticos por WhatsApp.
+* Baja ocupación entre semana: se mitiga con precio valle y promociones por franja.
+* Ajustes de último momento: la ventana de 8 h para reducir mesas es generosa y deja algunas mesas sin vender. Se mitiga con una lista de espera automática que ofrezca esas mesas liberadas.
+

@@ -1,0 +1,120 @@
+Proyecto:
+Hacer una plataforma de turnos del tipo que prefiramos. 
+
+1- DOCUMENTO DE WORD:
+    -Nombre de la plataforma, Sector / Rubro(Lugar de juegos de mesa), Propuesta de valor: Explicár en 2 o 3 oraciones qué beneficio principal ofrece tu sistema automatizado frente a las reservas manuales por mensajes.
+    Cliente ideal, necesidad principal del cliente, catalogo inicial de servicios.
+
+2-  Diccionario de Datos y Variables del Sistema
+    Para que un algoritmo pueda procesar información, primero debemos identificar los datos que ingresarán los usuarios y los que almacenará el sistema.
+
+    Completá la siguiente matriz clasificando cada variable con su nombre técnico (sin espacios ni acentos, usando estilo camelCase), el tipo de dato correspondiente (Texto / String, Número / Number, Booleano / Boolean, Fecha/Hora / Date) y su propósito:
+
+    Nombre de la Variable	Tipo de Dato    	Valor de Ejemplo	    Descripción y Función en el Sistema
+    nombreCliente	        Texto (String)  	"Mariana Rossi" 	    Nombre y apellido ingresado por el usuario en el formulario.
+    telefonoCliente     	Texto (String )    	"+5491122334455"	    Número de contacto para envío de confirmación y recordatorios.
+    servicioSeleccionado	Texto (String)  	"Uñas Esculpidas Gel"	Servicio elegido del catálogo por el cliente.
+    precioBase          	Número (Number) 	    12000	            Valor monetario base del servicio antes de descuentos o recargos.
+    duracionMinutos     	Número (Number)        	60          	    Tiempo de atención requerido para bloquear la agenda.
+    fechaTurno          	Texto / Fecha (Date)	"2026-10-15"   	    Día solicitado para la cita.
+    horaTurno           	Texto / Hora (String)	"15:30"	            Horario exacto solicitado para el inicio del servicio.
+    codigoCupon         	Texto (String)      	"PROMO20"	        Código de descuento ingresado por el usuario (opcional).
+    esClienteVIP        	Booleano (Boolean)  	true	            Indica si el cliente cuenta con categoría de beneficio frecuente.
+    turnoConfirmado     	Booleano (Boolean)  	false	            Estado final del procesamiento de la reserva.
+
+3- DIAGRAMA DE FLUJO:
+    Diseñá el algoritmo visual para el proceso completo de reserva de un turno. El flujo debe contemplar la lectura de datos, la verificación de disponibilidad y la aplicación de reglas condicionales mediante operadores aritméticos, relacionales y lógicos.
+
+    Especificación de la Lógica a Representar:
+        1.Inicio: Punto de arranque del proceso.
+        2.Entrada de datos: Solicitar y leer nombreCliente, servicioSeleccionado, fechaTurno, horaTurno y codigoCupon.
+        3.Verificación de disponibilidad: Evaluar si hay cupo disponible en la fecha y hora solicitadas (cupoDisponible > 0).
+          Si NO hay disponibilidad: Mostrar el mensaje "Horario no disponible. Seleccione otra fecha" y finalizar el proceso.
+        4.Cálculo de precio y descuentos (Si SÍ hay disponibilidad):
+            Asignar el precioBase correspondiente al servicio.
+            Evaluar mediante un rombo de decisión si el usuario aplica a un descuento usando operadores lógicos:
+            ¿codigoCupon == "PROMO20" OR esClienteVIP == true?
+            Si la condición es VERDADERA: Calcular descuento = precioBase * 0.20 y luego precioFinal = precioBase - descuento.
+            Si la condición es FALSA: Asignar descuento = 0 y precioFinal = precioBase.
+        5.Confirmación y Almacenamiento:
+            Cambiar el estado a turnoConfirmado = true.
+            Registrar la reserva en el sistema / Base de Datos.
+            Mostrar en pantalla el mensaje: "Reserva Confirmada para " + nombreCliente + ". Total a pagar: $" + precioFinal.
+        6.Fin: Cierre del proceso.
+            Podés realizar este diagrama en la herramienta digital gratuita Diagrams.net (Draw.io) o Mermaid.js (Diagramación mediante Código) y exportar la imagen para adjuntarla a tu entrega.
+
+4- Pseudocódigo Estructurado del Algoritmo:
+    Traducí la lógica del diagrama de flujo a pseudocódigo estructurado utilizando las palabras clave aprendidas (Algoritmo, Leer, Escribir, Si ... Sino ... FinSi, Y, O).
+        Algoritmo GestionReservaTurno
+
+        // 1. Declaración e Inicialización de Variables
+        Definir nombreCliente, servicioSeleccionado, fechaTurno, horaTurno, codigoCupon Como Texto
+        Definir precioBase, descuento, precioFinal, cupoDisponible Como Numero
+        Definir esClienteVIP, turnoConfirmado Como Booleano
+
+        cupoDisponible <- 1 // Disponibilidad de ejemplo para la agenda
+        esClienteVIP <- Falso
+        turnoConfirmado <- Falso
+
+        // 2. Captura de Datos de Entrada
+        Escribir "=== PLATAFORMA DE RESERVA DE TURNOS ==="
+        Escribir "Ingrese su nombre y apellido:"
+        Leer nombreCliente
+
+        Escribir "Ingrese el servicio deseado:"
+        Leer servicioSeleccionado
+
+        Escribir "Ingrese la fecha deseada (YYYY-MM-DD):"
+        Leer fechaTurno
+
+        Escribir "Ingrese la hora deseada (HH:MM):"
+        Leer horaTurno
+
+        Escribir "Ingrese código de cupón (o presione Enter para omitir):"
+        Leer codigoCupon
+
+        // 3. Validación de Disponibilidad en Agenda
+        Si cupoDisponible > 0 Entonces
+            
+            Escribir "Verificando disponibilidad... ¡Cupo disponible!"
+            precioBase <- 12000 // Precio base asignado al servicio
+
+            // 4. Evaluación de Descuento con Operadores Lógicos (OR / O)
+            Si (codigoCupon == "PROMO20") O (esClienteVIP == Verdadero) Entonces
+                descuento <- precioBase * 0.20
+                Escribir "¡Se ha aplicado un 20% de descuento a tu reserva!"
+            Sino
+                descuento <- 0
+            FinSi
+
+            precioFinal <- precioBase - descuento
+            turnoConfirmado <- Verdadero
+
+            // 5. Confirmación y Registro de Salida
+            Escribir "=========================================="
+            Escribir "¡RESERVA CONFIRMADA CON ÉXITO!"
+            Escribir "Cliente: ", nombreCliente
+            Escribir "Servicio: ", servicioSeleccionado
+            Escribir "Fecha y Hora: ", fechaTurno, " a las ", horaTurno, " hs."
+            Escribir "Monto Final a Pagar: $", precioFinal
+            Escribir "=========================================="
+
+        Sino
+            
+            // Rechazo por falta de cupo
+            Escribir "=========================================="
+            Escribir "LO SENTIMOS: No hay disponibilidad para la fecha ", fechaTurno, " a las ", horaTurno, " hs."
+            Escribir "Por favor, intente seleccionar otro horario."
+            Escribir "=========================================="
+
+        FinSi
+
+    FinAlgoritmo
+
+5- Entregables del Proyecto Integrador — Módulo 1
+    Para dar por completado la entrega de este módulo, debés presentar los siguientes elementos compilados en tu documento de trabajo:
+
+    1.La Ficha de Negocio: Nombre, rubro, propuesta de valor, cliente ideal y catálogo de 2 servicios con precios y duraciones.
+    2.La Tabla del Diccionario de Datos: Las 10 variables principales del sistema clasificando su tipo de dato.
+    3.El Diagrama de Flujo Visual: El esquema exportado desde Draw.io / Diagrams.net con la lógica de reserva y condicionales de descuento.
+    4.El Pseudocódigo Completo: El código en texto plano estructurado validando la reserva y mostrando los mensajes de salida.

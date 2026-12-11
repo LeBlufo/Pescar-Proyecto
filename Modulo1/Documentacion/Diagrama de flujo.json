@@ -1,0 +1,357 @@
+{
+  "version": "32.8.0",
+  "pages": [
+    {
+      "id": "hBRIyNGCBNTTdbJLJ-ek",
+      "name": "Página-1",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-23",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-1",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-2"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-1",
+          "type": "node",
+          "parent": "1",
+          "label": "Inicio de la reserva"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-24",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-2",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-3"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-2",
+          "type": "node",
+          "parent": "1",
+          "label": "Ingresar datos del cliente\nNombre y WhatsApp",
+          "html": "<p><strong>Ingresar datos del cliente</strong></p><p>Nombre y WhatsApp</p>"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-25",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-3",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-4"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-3",
+          "type": "node",
+          "parent": "1",
+          "label": "Seleccionar turno\nPersonas, servicio, fecha, hora y extensiones",
+          "html": "<p><strong>Seleccionar turno</strong></p><p>Personas, servicio, fecha, hora y extensiones</p>"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-26",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-4",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-5"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-4",
+          "type": "node",
+          "parent": "1",
+          "label": "Obtener parámetros y calcular mesas\nCapacidad, precio y duración",
+          "html": "<p><strong>Obtener parámetros y calcular mesas</strong></p><p>Capacidad, precio y duración</p>"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-7",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-5",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-6"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-8",
+          "type": "node",
+          "parent": "KFtvA8uLeZkPNLQ9tFfa-7",
+          "label": "SI"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-10",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-5",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-9"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-12",
+          "type": "node",
+          "parent": "KFtvA8uLeZkPNLQ9tFfa-10",
+          "label": "NO"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-5",
+          "type": "node",
+          "parent": "1",
+          "label": "¿Solicitó extensiones?",
+          "html": "<strong>¿Solicitó extensiones?</strong>"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-22",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-6",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-13"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-6",
+          "type": "node",
+          "parent": "1",
+          "label": "Validar extensión",
+          "html": "\n<strong>Validar extensión</strong>\n\n"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-21",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-9",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-17"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-9",
+          "type": "node",
+          "parent": "1",
+          "label": "Continuar cálculo",
+          "html": "<strong>Continuar cálculo</strong>"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-15",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-13",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-14"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-16",
+          "type": "node",
+          "parent": "KFtvA8uLeZkPNLQ9tFfa-15",
+          "label": "NO"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-18",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-13",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-17"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-19",
+          "type": "node",
+          "parent": "KFtvA8uLeZkPNLQ9tFfa-18",
+          "label": "SI"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-13",
+          "type": "node",
+          "parent": "1",
+          "label": "¿Disponible?"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-14",
+          "type": "node",
+          "parent": "1",
+          "label": "&nbsp;Modificar solicitud"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-40",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-17",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-27"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-17",
+          "type": "node",
+          "parent": "1",
+          "label": "Calcular total de reserva",
+          "html": "<strong>Calcular total de reserva</strong>"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-29",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-27",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-28"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-30",
+          "type": "node",
+          "parent": "KFtvA8uLeZkPNLQ9tFfa-29",
+          "label": "SI"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-32",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-27",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-31"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-33",
+          "type": "node",
+          "parent": "KFtvA8uLeZkPNLQ9tFfa-32",
+          "label": "no"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-27",
+          "type": "node",
+          "parent": "1",
+          "label": "¿Hay mesas disponibles?"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-37",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-28",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-36"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-28",
+          "type": "node",
+          "parent": "1",
+          "label": "Calcular seña",
+          "html": "<strong>Calcular seña</strong>"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-35",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-31",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-34"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-31",
+          "type": "node",
+          "parent": "1",
+          "label": "Informar indisponibilidad",
+          "html": "<strong>Informar indisponibilidad</strong>"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-38",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-34",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-28"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-34",
+          "type": "node",
+          "parent": "1",
+          "label": "Elegir otro turno"
+        },
+        {
+          "id": "O5pxjVIcsNklt0Mg0sp4-12",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-36",
+          "target": "O5pxjVIcsNklt0Mg0sp4-1"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-36",
+          "type": "node",
+          "parent": "1",
+          "label": "Solicitar pago de seña",
+          "html": "<strong>Solicitar pago de seña</strong>"
+        },
+        {
+          "id": "KFtvA8uLeZkPNLQ9tFfa-39",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-34",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-34"
+        },
+        {
+          "id": "O5pxjVIcsNklt0Mg0sp4-3",
+          "type": "edge",
+          "parent": "1",
+          "source": "O5pxjVIcsNklt0Mg0sp4-1",
+          "target": "O5pxjVIcsNklt0Mg0sp4-2"
+        },
+        {
+          "id": "O5pxjVIcsNklt0Mg0sp4-6",
+          "type": "node",
+          "parent": "O5pxjVIcsNklt0Mg0sp4-3",
+          "label": "SI"
+        },
+        {
+          "id": "O5pxjVIcsNklt0Mg0sp4-5",
+          "type": "edge",
+          "parent": "1",
+          "source": "O5pxjVIcsNklt0Mg0sp4-1",
+          "target": "O5pxjVIcsNklt0Mg0sp4-4"
+        },
+        {
+          "id": "O5pxjVIcsNklt0Mg0sp4-7",
+          "type": "node",
+          "parent": "O5pxjVIcsNklt0Mg0sp4-5",
+          "label": "NO"
+        },
+        {
+          "id": "O5pxjVIcsNklt0Mg0sp4-1",
+          "type": "node",
+          "parent": "1",
+          "label": "¿Se acreditó el pago?"
+        },
+        {
+          "id": "O5pxjVIcsNklt0Mg0sp4-9",
+          "type": "edge",
+          "parent": "1",
+          "source": "O5pxjVIcsNklt0Mg0sp4-2",
+          "target": "O5pxjVIcsNklt0Mg0sp4-8"
+        },
+        {
+          "id": "O5pxjVIcsNklt0Mg0sp4-2",
+          "type": "node",
+          "parent": "1",
+          "label": "Confirmar y bloquear mesas",
+          "html": "<strong>Confirmar y bloquear mesas</strong>"
+        },
+        {
+          "id": "O5pxjVIcsNklt0Mg0sp4-4",
+          "type": "node",
+          "parent": "1",
+          "label": "Reserva no confirmada",
+          "html": "<strong>Reserva no confirmada</strong>"
+        },
+        {
+          "id": "O5pxjVIcsNklt0Mg0sp4-11",
+          "type": "edge",
+          "parent": "1",
+          "source": "O5pxjVIcsNklt0Mg0sp4-8",
+          "target": "O5pxjVIcsNklt0Mg0sp4-10"
+        },
+        {
+          "id": "O5pxjVIcsNklt0Mg0sp4-8",
+          "type": "node",
+          "parent": "1",
+          "label": "Enviar WhatsApp",
+          "html": "<strong>Enviar WhatsApp</strong>"
+        },
+        {
+          "id": "O5pxjVIcsNklt0Mg0sp4-10",
+          "type": "node",
+          "parent": "1",
+          "label": "Fin: Reserva confirmada"
+        },
+        {
+          "id": "O5pxjVIcsNklt0Mg0sp4-14",
+          "type": "edge",
+          "parent": "1",
+          "source": "KFtvA8uLeZkPNLQ9tFfa-14",
+          "target": "KFtvA8uLeZkPNLQ9tFfa-6"
+        }
+      ]
+    }
+  ]
+}
