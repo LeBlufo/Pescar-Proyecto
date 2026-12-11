@@ -125,7 +125,6 @@ function confirmarReserva(solicitud, reserva, senaPagada) {
   return turnoConfirmado;
 }
 
-// ---------------- Modo interactivo ----------------
 
 // Repite la pregunta hasta que la respuesta sea válida.
 async function preguntar(rl, pregunta, esValido, convertir = (texto) => texto) {
@@ -168,10 +167,6 @@ async function reservaInteractiva(rl) {
   confirmarReserva(solicitud, reserva, pago === 'S');
 }
 
-
-// =====================================================================
-// 4. ESCENARIOS DE PRUEBA
-// =====================================================================
 
 function ejecutarEscenarios() {
     // ---------- Escenario A: cliente estándar con cupo ----------
