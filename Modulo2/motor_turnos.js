@@ -337,7 +337,7 @@ function ejecutarEscenarios() {
 // =====================================================================
 
 function esOpcionMenuValida(opcion) {
-  return opcion === 1 || opcion === 2;
+  return opcion <= 3 && opcion >= 1;
 }
 
 
@@ -346,30 +346,31 @@ function esOpcionMenuValida(opcion) {
 
 
 async function main() {
-    let salir = false;
+  let salir = false;
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 
-do{
-console.clear();
-  console.log('\n=== Dado Volteado - Ludoteca ===');
-  const opcion = await preguntarNumero(rl, '1) Nueva reserva  2) Escenarios de prueba. 3)Salir \n Elija una opción:', esOpcionMenuValida);
-switch(opcion){
-case 1:
-    await reservaInteractiva(rl);
-break;
-case 2:
-    ejecutarEscenarios();
-break;
-case 3:
-salir=true;
-console.log('\nSaliendo...')
-break;
-default:
-console.log('Error desconocido.');
-break;
-}
-}while(salir===false);
-return;
+  do {
+    console.clear();
+    console.log('\n=== Dado Volteado - Ludoteca ===');
+    const opcion = await preguntarNumero(rl, '1) Nueva reserva  2) Escenarios de prueba. 3) Salir \n Elija una opción:', esOpcionMenuValida);
+    switch (opcion) {
+      case 1:
+        await reservaInteractiva(rl);
+        break;
+      case 2:
+        ejecutarEscenarios();
+        break;
+      case 3:
+        salir = true;
+        console.log('\nSaliendo...')
+        break;
+      default:
+        console.log('Error, fuera de rango.');
+        break;
+    }
+    await rl.question('Presione Enter para continuar...');
+  } while (salir === false);
+  rl.close();
 }
 
 main();
