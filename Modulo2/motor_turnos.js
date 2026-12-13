@@ -25,45 +25,108 @@ const catalogoServicios = {
 };
 
 // Agenda simulada para el modo interactivo (FUTURO: reemplazar por la agenda real)
+const cuposAgendaSimulada = 14;           // mesas libres
+const mesasSinReservaAgendaSimulada = 12; // mesas libres sin otra reserva a continuación
+
+// Agenda simulada para el modo interactivo (FUTURO: reemplazar por la agenda real)
 const agendaSimulada = { cuposDisponiblesDia: 14, mesasSinReservaSiguiente: 12 };
 
-// Datos de cada solicitud: nombreCliente, telefonoCliente, cantidadPersonas,
-// opcionServicio, fechaTurno, horaTurno, cantidadExtensiones, esClienteVIP,
-// codigoCuponIngresado, cuposDisponiblesDia, mesasSinReservaSiguiente, senaPagada.
+// ---------------- Validación de datos ----------------
 
-// Validaciones de cada campo: [función que verifica, mensaje de error]
-const validaciones = {
-  nombreCliente: [(v) => typeof v === 'string' && v.trim() !== '', 'El nombre es obligatorio.'],
-  telefonoCliente: [(v) => /^\+\d{10,15}$/.test(v), 'El WhatsApp debe tener formato +5491122334455.'],
-  cantidadPersonas: [(v) => Number.isInteger(v) && v >= 1, 'La cantidad de personas debe ser un entero mayor o igual a 1.'],
-  opcionServicio: [(v) => catalogoServicios[v] !== undefined, 'El servicio debe ser 1, 2 o 3.'],
-  fechaTurno: [(v) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(new Date(v)) && new Date(v).toISOString().slice(0, 10) === v, 'La fecha debe ser real y tener formato AAAA-MM-DD.'],
-  horaTurno: [(v) => /^([01]\d|2[0-3]):[0-5]\d$/.test(v), 'La hora debe tener formato HH:MM de 24 h.'],
-  cantidadExtensiones: [(v) => Number.isInteger(v) && v >= 0, 'Las extensiones deben ser un entero mayor o igual a 0.'],
-};
+function esNombreValido(nombre) {
+  return typeof nombre === 'string' && nombre.trim() !== '';
+}
 
-// ---------FUNCIONES---------
+function esTelefonoValido(telefono) {
+  // Formato internacional: + y entre 10 y 15 dígitos
+  return /^\+\d{10,15}$/.test(telefono);
+}
+
+function esCantidadPersonasValida(cantidad) {
+  return Number.isInteger(cantidad) && cantidad >= 1;
+}
+
+function esServicioValido(opcion) {
+  return opcion === 1 || opcion === 2 || opcion === 3;
+}
+
+function esFechaValida(fecha) {
+  // Formato AAAA-MM-DD
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) {
+    return false;
+  }
+  const objetoFecha = new Date(fecha);
+  // Fecha imposible (ej: mes 26)
+  if (isNaN(objetoFecha)) {
+    return false;
+  }
+  // Día inexistente (ej: 2026-02-31): JavaScript lo corre al mes siguiente
+  return objetoFecha.toISOString().slice(0, 10) === fecha;
+}
+
+function esHoraValida(hora) {
+  // Formato HH:MM de 24 h
+  return /^([01]\d|2[0-3]):[0-5]\d$/.test(hora);
+}
+
+function esCantidadExtensionesValida(cantidad) {
+  return Number.isInteger(cantidad) && cantidad >= 0;
+}
+
+// Revisa todos los datos de la solicitud. Informa el primer error encontrado.
+function validarSolicitud(solicitud) {
+  if (!esNombreValido(solicitud.nombreCliente)) {
+    console.log('Dato inválido: el nombre es obligatorio.');
+    return false;
+  }
+  if (!esTelefonoValido(solicitud.telefonoCliente)) {
+    console.log('Dato inválido: el WhatsApp debe tener formato +5491122334455.');
+    return false;
+  }
+  if (!esCantidadPersonasValida(solicitud.cantidadPersonas)) {
+    console.log('Dato inválido: la cantidad de personas debe ser un entero mayor o igual a 1.');
+    return false;
+  }
+  if (!esServicioValido(solicitud.opcionServicio)) {
+    console.log('Dato inválido: el servicio debe ser 1, 2 o 3.');
+    return false;
+  }
+  if (!esFechaValida(solicitud.fechaTurno)) {
+    console.log('Dato inválido: la fecha debe ser real y tener formato AAAA-MM-DD.');
+    return false;
+  }
+  if (!esHoraValida(solicitud.horaTurno)) {
+    console.log('Dato inválido: la hora debe tener formato HH:MM de 24 h.');
+    return false;
+  }
+  if (!esCantidadExtensionesValida(solicitud.cantidadExtensiones)) {
+    console.log('Dato inválido: las extensiones deben ser un entero mayor o igual a 0.');
+    return false;
+  }
+  return true;
+}
+
+// ---------------- Flujo de reserva ----------------
 
 function formatearPesos(monto) {
   return `$${monto.toLocaleString('es-AR')}`;
 }
 
 // Valida la solicitud, aplica la REGLA 1 y calcula los montos (REGLA 2: descuento).
-// Devuelve los datos de la reserva, o null si el turno no es viable.
+// Devuelve los datos de la reserva, o null si no se puede reservar.
 function calcularReserva(solicitud) {
-  const { cantidadPersonas, opcionServicio, cantidadExtensiones, esClienteVIP,
-    codigoCuponIngresado, cuposDisponiblesDia, mesasSinReservaSiguiente } = solicitud;
-
   // ---- Validación de datos ----
-  for (const campo in validaciones) {
-    const [esValido, mensaje] = validaciones[campo];
-    if (!esValido(solicitud[campo])) {
-      console.log(`Dato inválido: ${mensaje}`);
-      return null;
-    }
+  if (!validarSolicitud(solicitud)) {
+    return null;
   }
 
-  const servicio = catalogoServicios[opcionServicio];
+  const cantidadPersonas = solicitud.cantidadPersonas;
+  const cantidadExtensiones = solicitud.cantidadExtensiones;
+  const cuposDisponiblesDia = solicitud.cuposDisponiblesDia;
+  const mesasSinReservaSiguiente = solicitud.mesasSinReservaSiguiente;
+  const servicio = catalogoServicios[solicitud.opcionServicio];
+
+  // ---- Mesas necesarias (redondeado hacia arriba) ----
   const mesasReservadas = Math.ceil(cantidadPersonas / capacidadPorMesa);
 
   // ---- REGLA 1: viabilidad del turno ----
@@ -73,26 +136,31 @@ function calcularReserva(solicitud) {
 
   if (excedeMaximo) {
     console.log(`El grupo necesita ${mesasReservadas} mesas. El máximo por reserva es ${maximoMesasPorReserva}; para grupos mayores consulte por evento.`);
+    console.log('Por favor, elija otro turno.');
+    return null;
   } else if (!hayCupo) {
     console.log(`No hay mesas disponibles en ese horario (necesarias: ${mesasReservadas}, libres: ${cuposDisponiblesDia}).`);
+    console.log('Por favor, elija otro turno.');
+    return null;
   } else if (!extensionPosible) {
     console.log('Las mesas tienen otra reserva a continuación: no se puede extender.');
-  }
-  if (excedeMaximo || !hayCupo || !extensionPosible) {
     console.log('Por favor, elija otro turno.');
     return null;
   }
 
   // ---- Total de la reserva ----
   const duracionTotalMinutos = servicio.duracionMinutos + cantidadExtensiones * 30;
-  const totalSinDescuento = mesasReservadas * (servicio.precioPorMesa + cantidadExtensiones * precioExtension);
+  const precioMesaConExtensiones = servicio.precioPorMesa + cantidadExtensiones * precioExtension;
+  const totalSinDescuento = mesasReservadas * precioMesaConExtensiones;
 
   // ---- REGLA 2: descuento solo para VIP con cupón vigente ----
-  const cupon = codigoCuponIngresado.trim().toUpperCase();
-  const aplicaDescuento = esClienteVIP && cupon === codigoCuponValido;
-  const montoDescuento = aplicaDescuento ? Math.round((totalSinDescuento * porcentajeDescuento) / 100) : 0;
+  const cupon = solicitud.codigoCuponIngresado.trim().toUpperCase();
+  const aplicaDescuento = solicitud.esClienteVIP && cupon === codigoCuponValido;
+  let montoDescuento = 0;
 
-  if (cupon !== '' && !aplicaDescuento) {
+  if (aplicaDescuento) {
+    montoDescuento = Math.round((totalSinDescuento * porcentajeDescuento) / 100);
+  } else if (cupon !== '') {
     console.log('El cupón ingresado no pudo aplicarse (requiere ser cliente VIP y un código vigente).');
   }
 
@@ -106,71 +174,107 @@ function calcularReserva(solicitud) {
   }
   console.log(`Seña a pagar (${porcentajeSena}%): ${formatearPesos(montoSena)}`);
 
-  return { servicio, mesasReservadas, duracionTotalMinutos, totalReserva, montoSena };
+  return {
+    servicio: servicio,
+    mesasReservadas: mesasReservadas,
+    duracionTotalMinutos: duracionTotalMinutos,
+  };
 }
 
 // REGLA 2 (cont.): confirma solo si el turno es viable y la seña fue acreditada.
 function confirmarReserva(solicitud, reserva, senaPagada) {
-  const turnoConfirmado = reserva !== null && senaPagada;
+  if (reserva === null) {
+    return;
+  }
 
-  if (turnoConfirmado) {
+  if (senaPagada) {
     // FUTURO: bloquear las mesas en la agenda real y enviar el WhatsApp real.
     console.log(`[WhatsApp a ${solicitud.telefonoCliente}] Hola ${solicitud.nombreCliente}, tu reserva está confirmada: ` +
       `${reserva.servicio.nombre}, ${reserva.mesasReservadas} mesa(s), el ${solicitud.fechaTurno} ` +
       `a las ${solicitud.horaTurno} por ${reserva.duracionTotalMinutos} min.`);
     console.log('Fin: Reserva confirmada');
-  } else if (reserva !== null) {
+  } else {
     console.log('Reserva no confirmada: no se acreditó la seña.');
   }
-  return turnoConfirmado;
 }
 
+// ---------------- Modo interactivo ----------------
 
-// Repite la pregunta hasta que la respuesta sea válida.
-async function preguntar(rl, pregunta, esValido, convertir = (texto) => texto) {
-  while (true) {
-    const respuesta = convertir((await rl.question(`${pregunta} `)).trim());
-    if (esValido(respuesta)) {
-      return respuesta;
-    }
+// Pregunta un texto y repite la pregunta hasta que sea válido.
+async function preguntarTexto(rl, pregunta, esValido) {
+  let respuesta = (await rl.question(`${pregunta} `)).trim();
+  while (!esValido(respuesta)) {
     console.log('Dato inválido, intente nuevamente.');
+    respuesta = (await rl.question(`${pregunta} `)).trim();
   }
+  return respuesta;
 }
 
-const esSiNo = (texto) => texto === 'S' || texto === 'N';
-const aMayusculas = (texto) => texto.toUpperCase();
+// Pregunta un número y repite la pregunta hasta que sea válido.
+async function preguntarNumero(rl, pregunta, esValido) {
+  let respuesta = Number((await rl.question(`${pregunta} `)).trim());
+  while (!esValido(respuesta)) {
+    console.log('Dato inválido, intente nuevamente.');
+    respuesta = Number((await rl.question(`${pregunta} `)).trim());
+  }
+  return respuesta;
+}
+
+// Pregunta Sí/No. Devuelve true si responde S.
+async function preguntarSiNo(rl, pregunta) {
+  let respuesta = (await rl.question(`${pregunta} `)).trim().toUpperCase();
+  while (respuesta !== 'S' && respuesta !== 'N') {
+    console.log('Dato inválido, responda S o N.');
+    respuesta = (await rl.question(`${pregunta} `)).trim().toUpperCase();
+  }
+  return respuesta === 'S';
+}
 
 async function reservaInteractiva(rl) {
   console.log('\n=== Dado Volteado - Reserva de mesas ===');
 
-  const nombreCliente = await preguntar(rl, 'Nombre y apellido:', validaciones.nombreCliente[0]);
-  const telefonoCliente = await preguntar(rl, 'WhatsApp (ej: +5491122334455):', validaciones.telefonoCliente[0]);
-  const esClienteVIP = (await preguntar(rl, '¿Es cliente VIP? (S/N):', esSiNo, aMayusculas)) === 'S';
+  // ---- Datos del cliente ----
+  const nombreCliente = await preguntarTexto(rl, 'Nombre y apellido:', esNombreValido);
+  const telefonoCliente = await preguntarTexto(rl, 'WhatsApp (ej: +5491122334455):', esTelefonoValido);
+  const esClienteVIP = await preguntarSiNo(rl, '¿Es cliente VIP? (S/N):');
   const codigoCuponIngresado = (await rl.question('Código de cupón (Enter si no tiene): ')).trim();
 
-  // Se repite hasta que el turno sea viable
-  let solicitud;
+  // ---- Seleccionar turno (se repite hasta que el turno sea viable) ----
+  let solicitud = null;
   let reserva = null;
+
   while (reserva === null) {
+    const cantidadPersonas = await preguntarNumero(rl, 'Cantidad de personas:', esCantidadPersonasValida);
+    const opcionServicio = await preguntarNumero(rl, 'Servicio (1 Partida Rápida, 2 Media Tarde, 3 Tarde de Juegos):', esServicioValido);
+    const fechaTurno = await preguntarTexto(rl, 'Fecha (AAAA-MM-DD):', esFechaValida);
+    const horaTurno = await preguntarTexto(rl, 'Hora de inicio (HH:MM):', esHoraValida);
+    const cantidadExtensiones = await preguntarNumero(rl, 'Extensiones de 30 min (0 si no desea):', esCantidadExtensionesValida);
+
     solicitud = {
-      nombreCliente, telefonoCliente, esClienteVIP, codigoCuponIngresado, ...agendaSimulada,
-      cantidadPersonas: await preguntar(rl, 'Cantidad de personas:', validaciones.cantidadPersonas[0], Number),
-      opcionServicio: await preguntar(rl, 'Servicio (1 Partida Rápida, 2 Media Tarde, 3 Tarde de Juegos):', validaciones.opcionServicio[0], Number),
-      fechaTurno: await preguntar(rl, 'Fecha (AAAA-MM-DD):', validaciones.fechaTurno[0]),
-      horaTurno: await preguntar(rl, 'Hora de inicio (HH:MM):', validaciones.horaTurno[0]),
-      cantidadExtensiones: await preguntar(rl, 'Extensiones de 30 min (0 si no desea):', validaciones.cantidadExtensiones[0], Number),
+      nombreCliente: nombreCliente,
+      telefonoCliente: telefonoCliente,
+      cantidadPersonas: cantidadPersonas,
+      opcionServicio: opcionServicio,
+      fechaTurno: fechaTurno,
+      horaTurno: horaTurno,
+      cantidadExtensiones: cantidadExtensiones,
+      esClienteVIP: esClienteVIP,
+      codigoCuponIngresado: codigoCuponIngresado,
+      cuposDisponiblesDia: cuposAgendaSimulada,
+      mesasSinReservaSiguiente: mesasSinReservaAgendaSimulada,
     };
     reserva = calcularReserva(solicitud);
   }
 
-  const pago = await preguntar(rl, '¿Se acreditó el pago de la seña? (S/N):', esSiNo, aMayusculas);
-  confirmarReserva(solicitud, reserva, pago === 'S');
+  // ---- Pago de la seña y confirmación ----
+  const senaPagada = await preguntarSiNo(rl, '¿Se acreditó el pago de la seña? (S/N):');
+  confirmarReserva(solicitud, reserva, senaPagada);
 }
 
-
 function ejecutarEscenarios() {
-    // ---------- Escenario A: cliente estándar con cupo ----------
-  console.log('\n --- Escenario A: Cliente estándar con cupo ---');
+
+  // ---------- Escenario A: cliente estándar con cupo ----------
+  console.log('\n--- Escenario A: Cliente estándar con cupo ---');
 
   const solicitudA = {
     nombreCliente: 'Lucas Benítez',
@@ -189,7 +293,7 @@ function ejecutarEscenarios() {
   confirmarReserva(solicitudA, reservaA, true);
 
   // ---------- Escenario B: cliente VIP con descuento ----------
-  console.log('\n --- Escenario B: Cliente VIP con descuento ---');
+  console.log('\n--- Escenario B: Cliente VIP con descuento ---');
 
   const solicitudB = {
     nombreCliente: 'Lucas Benítez',
@@ -228,6 +332,15 @@ function ejecutarEscenarios() {
 }
 
 
+// =====================================================================
+// PROGRAMA PRINCIPAL
+// =====================================================================
+
+function esOpcionMenuValida(opcion) {
+  return opcion === 1 || opcion === 2;
+}
+
+
 
 // ---------PROGRAMA PRINCIPAL---------
 
@@ -239,7 +352,7 @@ async function main() {
 do{
 console.clear();
   console.log('\n=== Dado Volteado - Ludoteca ===');
-  const opcion = await preguntar(rl, '1) Nueva reserva  2) Escenarios de prueba. 3)Salir \n Elija una opción:', (v) => v >= 1 || v <= 3, Number);
+  const opcion = await preguntarNumero(rl, '1) Nueva reserva  2) Escenarios de prueba. 3)Salir \n Elija una opción:', esOpcionMenuValida);
 switch(opcion){
 case 1:
     await reservaInteractiva(rl);
