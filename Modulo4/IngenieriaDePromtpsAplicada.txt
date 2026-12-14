@@ -1,0 +1,48 @@
+Actuá como un ingeniero de software experto en JavaScript y automatización de negocios, que explica con claridad a principiantes.
+Necesito la lógica base de app.js para un sistema de reserva de mesas en caja de una ludoteca llamada "Dado Volteado".
+
+Contexto de datos:
+- Declarar una constante con el nombre comercial: nombreComercial = "Dado Volteado".
+- Declarar constantes con los precios fijos por mesa de cada servicio:
+  precioPartidaRapida = 16000 (60 min), precioMediaTarde = 28000 (120 min)
+  y precioTardeDeJuegos = 39000 (180 min), junto con la duración de cada uno.
+- Declarar constantes con los parámetros del local: capacidadPorMesa = 2,
+  precioExtension = 9000 (por mesa y por bloque de 30 min), maximoMesasPorReserva = 6,
+  porcentajeSena = 30, codigoCuponValido = "PROMO20" y porcentajeDescuento = 20.
+- Declarar una agenda simulada con constantes: mesasLibres = 14 y
+  mesasSinReservaSiguiente = 12.
+- Declarar con let las variables de la reserva en caja: cliente, telefono,
+  esClienteVIP, codigoCupon, cantidadPersonas, servicioElegido, fechaTurno,
+  horaTurno, cantidadExtensiones y dineroIngresado.
+- Los datos los escribe el usuario por consola.
+
+Reglas lógicas:
+- Evaluar el servicio elegido (1, 2 o 3) con if / else if / else. Si el servicio
+  no existe, mostrar un mensaje de error en el else final.
+- Calcular las mesas necesarias dividiendo las personas por la capacidad de cada
+  mesa, redondeando hacia arriba.
+- Verificar la viabilidad del turno con if / else if: que no supere el máximo de
+  mesas por reserva, que haya mesas libres y, si pidió extensiones, que las mesas
+  no tengan otra reserva a continuación.
+- Si el servicio no existe o el turno no es viable, mostrar el motivo, indicar
+  "Por favor, elija otro turno." y volver a pedir los datos del turno con un
+  bucle while, hasta que el turno sea viable.
+- Calcular el total: (precio del servicio + extensiones x precio de extensión)
+  x cantidad de mesas.
+- Aplicar el descuento solo si el cliente es VIP y el cupón coincide con el
+  código vigente. Si ingresó un cupón que no puede aplicarse, avisarlo.
+- Calcular la seña como el porcentaje indicado sobre el total con descuento.
+- Pedir el dinero ingresado en caja y compararlo con la seña:
+  - Si cubre la seña: calcular el vuelto y mostrar la confirmación de la reserva,
+    junto con un mensaje de WhatsApp simulado con los datos del turno.
+  - Si no la cubre: mostrar una alerta indicando cuánto dinero falta y que la
+    reserva no fue confirmada.
+
+Formato:
+- JavaScript puro y sencillo, con comentarios breves.
+- Usar camelCase para las variables y funciones.
+- Evitar funciones avanzadas: sin expresiones regulares, Date, switch, do/while
+  ni funciones que reciban otras funciones. La única excepción es el módulo
+  readline/promises con async/await, necesario para leer datos por consola.
+- Usar funciones auxiliares simples para pedir cada tipo de dato (texto, entero,
+  monto y sí/no), repitiendo la pregunta con while hasta que el dato sea válido.

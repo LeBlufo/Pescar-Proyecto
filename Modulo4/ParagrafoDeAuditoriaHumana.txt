@@ -1,0 +1,1 @@
+Los if/else obligan al programa a seguir las reglas del negocio y funcionan como medidas de seguridad. Por ejemplo, los if de viabilidad no permiten reservar mesas si no hay disponibles, y el if que compara la plata ingresada con la seña pedida evita confirmar una reserva sin el pago completo.
